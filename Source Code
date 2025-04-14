@@ -1,0 +1,25 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import plotly.express as px
+
+df = pd.read_csv("/content/Dataset.csv")
+
+df.info()
+#gives the general description of the dataset
+
+df.describe()
+# gives the statistical description
+
+print("the number of rows in the dataset is : ",df.shape[0])
+print("the number of columns in the dataset is : ",df.shape[1])
+#the shape of the dataset
+
+sns.pairplot(df, hue=None, kind='scatter', diag_kind='auto', markers=None, palette=None)
+#pairplot to display the pairwise relationship
+
+df.isnull().sum()
+# no missing or null values were present in the dataset
+
+df["Aggregate rating"] = df["Aggregate rating"].astype(int)
