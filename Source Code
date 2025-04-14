@@ -20,6 +20,30 @@ sns.pairplot(df, hue=None, kind='scatter', diag_kind='auto', markers=None, palet
 #pairplot to display the pairwise relationship
 
 df.isnull().sum()
-# no missing or null values were present in the dataset
+# no missing or null values were present in this dataset
 
 df["Aggregate rating"] = df["Aggregate rating"].astype(int)
+
+df["Cuisines"].value_counts().head(10)
+#gives the ten most popular cuisines in the restaurents
+
+df["Cuisines"].str.split(",").explode().value_counts().head(10).plot(kind = "bar")
+plt.title("Top 10 Cuisines")
+plt.xlabel("Cuisines")
+plt.ylabel("Count");
+
+df["City"].str.split(",").explode().value_counts().head(10).plot(kind = "bar")
+plt.title("Top 10 Cities")
+plt.xlabel("Cities")
+plt.ylabel("Count");
+# 10 most common cities mentioned in the dataset
+
+fig = px.scatter_mapbox(df, lat="Latitude", lon="Longitude", hover_data="Restaurant Name", height=500,width=500, center = dict(lat=28.66, lon=77.24))
+fig.update_layout(mapbox_style="open-street-map")
+fig.show()
+# we can see that most restaurents are in and around Delhi
+
+from category_encoders import OrdinalEncoder
+dfg = OrdinalEncoder().fit_transform(df)
+sns.heatmap(dfg.corr(),annot=True)
+# heatmap denoting the correlation between the different columns
